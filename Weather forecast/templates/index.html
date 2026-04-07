@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Forecast System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🌦 Weather Forecast Prediction</h1>
+
+    <div class="form-container">
+    
+
+    <form>
+    
+    <!-- LOCATION SECTION (NO FIELDSET) -->
+
+    <div class="simple-group">
+        <label>State</label>
+        <select id="state" onchange="updateDistricts()">
+            <option value="">Select State</option>
+        </select>
+    </div>
+
+    <div class="simple-group">
+        <label>District</label>
+        <select id="district" onchange="updateStations()">
+            <option value="">Select District</option>
+        </select>
+    </div>
+
+    <div class="simple-group">
+        <label>Station Name</label>
+        <select id="station_name">
+            <option value="">Select Station</option>
+        </select>
+    </div>
+
+    <div class="simple-group">
+        <label>Season</label>
+             <select id="season">
+     <option value="">Select Season</option>
+     </select>
+    </div>
+
+    <!-- MONTH DROPDOWN -->
+
+    <div class="simple-group">
+        <label>Month</label>
+        <select id="month">
+     <option value="">Select Month</option>
+     <option value="January">January</option>
+     <option value="February">February</option>
+     <option value="March">March</option>
+     <option value="April">April</option>
+     <option value="May">May</option>
+     <option value="June">June</option>
+     <option value="July">July</option>
+     <option value="August">August</option>
+     <option value="September">September</option>
+     <option value="October">October</option>
+     <option value="November">November</option>
+     <option value="December">December</option>
+     </select>
+    </div>
+
+        <!-- TEMPERATURE -->
+        <fieldset>
+            <legend>Minimum Temperature (°C) [0–40]</legend>
+            <input type="number" id="min_temp" placeholder="Eg: 18">
+        </fieldset>
+
+        <fieldset>
+            <legend>Maximum Temperature (°C) [5–50]</legend>
+            <input type="number" id="max_temp" placeholder="Eg: 32">
+        </fieldset>
+
+        <fieldset>
+            <legend>Wind Speed (km/h) [0–100]</legend>
+            <input type="number" id="wind_speed" placeholder="Eg: 15">
+        </fieldset>
+
+        <fieldset>
+            <legend>Air Pressure (hPa) [900–1100]</legend>
+            <input type="number" id="air_pressure" placeholder="Eg: 1013">
+        </fieldset>
+
+        <fieldset>
+            <legend>Elevation (m) [0–5000]</legend>
+            <input type="number" id="elevation" placeholder="Eg: 120">
+        </fieldset>
+
+        <fieldset>
+            <legend>Latitude [-90 to 90]</legend>
+            <input type="number" id="latitude" placeholder="Eg: 26.84">
+        </fieldset>
+
+        <fieldset>
+            <legend>Longitude [-180 to 180]</legend>
+            <input type="number" id="longitude" placeholder="Eg: 80.94">
+        </fieldset>
+
+        <!-- LAG FEATURES -->
+        <fieldset>
+            <legend>Rain Lag 1 (Yesterday Rain mm)</legend>
+            <input type="number" id="rain_lag1" placeholder="Eg: 5">
+        </fieldset>
+
+        <fieldset>
+            <legend>Rain Lag 3 (3 Days Ago Rain mm)</legend>
+            <input type="number" id="rain_lag3" placeholder="Eg: 2">
+        </fieldset>
+
+        <fieldset>
+            <legend>Rain Lag 5 (5 Days Ago Rain mm)</legend>
+            <input type="number" id="rain_lag5" placeholder="Eg: 0">
+        </fieldset>
+
+        <fieldset>
+            <legend>Temp Lag 1 (Yesterday Temp °C)</legend>
+            <input type="number" id="temp_lag1" placeholder="Eg: 30">
+        </fieldset>
+
+        <fieldset>
+            <legend>Temp Lag 3 (3 Days Ago Temp °C)</legend>
+            <input type="number" id="temp_lag3" placeholder="Eg: 29">
+        </fieldset>
+
+        <fieldset>
+            <legend>Temp Lag 5 (5 Days Ago Temp °C)</legend>
+            <input type="number" id="temp_lag5" placeholder="Eg: 28">
+        </fieldset>
+
+        <fieldset>
+            <legend>Rain 3 Day Average (mm)</legend>
+            <input type="number" id="rain_3day_avg" placeholder="Eg: 4">
+        </fieldset>
+
+        <fieldset>
+            <legend>Rain 7 Day Average (mm)</legend>
+            <input type="number" id="rain_7day_avg" placeholder="Eg: 3">
+        </fieldset>
+
+        <fieldset>
+            <legend>Temp 3 Day Average (°C)</legend>
+            <input type="number" id="temp_3day_avg" placeholder="Eg: 29">
+        </fieldset>
+
+        <fieldset>
+            <legend>Temp 7 Day Average (°C)</legend>
+            <input type="number" id="temp_7day_avg" placeholder="Eg: 28">
+        </fieldset>
+
+        <button type="button" onclick="predictWeather()" class="predict-btn">
+            Predict Weather
+        </button>
+
+    </form>
+
+
+    <div class="result-card" id="result" style="display:none;"></div>
+
+<script>
+    const locationData = {{ location_data | safe }};
+    const seasons = {{ seasons | safe }};
+    const stateFullNames = {{ state_full_names | safe }};
+</script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
